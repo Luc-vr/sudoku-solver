@@ -27,12 +27,12 @@ function solveSudokuBacktracking(puzzle) {
         if (checkConstraint(puzzle, row, col, value)) {
             puzzle[row][col] = value;
 
-            //Recursively solve the puzzle
+            //If there is a possible solution with the value, return the puzzle
             if (solveSudokuBacktracking(puzzle)) {
                 return puzzle;
             }
 
-            //If the value is not valid, reset the cell
+            //If there is no possible solution with the value, reset the cell
             puzzle[row][col] = 0;
         }
     }
