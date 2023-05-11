@@ -1,4 +1,4 @@
-import checkConstraint from './ConstraintChecker.js';
+import {checkConstraintSudoku} from './ConstraintChecker.js';
 
 function solveSudokuBacktracking(puzzle) {
     //Find the first empty cell
@@ -24,12 +24,13 @@ function solveSudokuBacktracking(puzzle) {
     for (let value = 1; value <= 9; value++) {
 
         //Check if the value is valid
-        if (checkConstraint(puzzle, row, col, value)) {
+        if (checkConstraintSudoku(puzzle, row, col, value)) {
             puzzle[row][col] = value;
 
             //If there is a possible solution with the value, return the puzzle
-            if (solveSudokuBacktracking(puzzle)) {
-                return puzzle;
+            let result = solveSudokuBacktracking(puzzle);
+            if (result) {
+                return result;
             }
 
             //If there is no possible solution with the value, reset the cell

@@ -1,12 +1,12 @@
 import React from "react";
-import Sudoku from "./Sudoku/Sudoku";
+import Sudoku from "./Sudoku";
 import "./Sudoku.css";
 import { Button, Box, Typography, Alert, Snackbar, Rating } from "@mui/material";
-import solveSudokuBacktracking from "./Sudoku/Solver";
-import generateRandomSudoku from "./Sudoku/Generator";
+import solveSudokuBacktracking from "../Logic/Solver";
+import {generateUnsolvedSudoku} from "../Logic/Generator";
 
-function App() {
-    const initialPuzzle = generateRandomSudoku();
+function SudokuComponent() {
+    const initialPuzzle = generateUnsolvedSudoku();
 
     const [puzzle, setPuzzle] = React.useState(initialPuzzle);
     const [key, setKey] = React.useState(0);
@@ -29,7 +29,7 @@ function App() {
 
     function generateSudoku() {
         const numberOfCellsToRemove = (difficultyValue + 1) * 10;
-        const generatedPuzzle = generateRandomSudoku(numberOfCellsToRemove);
+        const generatedPuzzle = generateUnsolvedSudoku(numberOfCellsToRemove);
         setPuzzle(generatedPuzzle);
         setKey(key + 1);
     }
@@ -78,4 +78,4 @@ function App() {
     );
 }
 
-export default App;
+export default SudokuComponent;

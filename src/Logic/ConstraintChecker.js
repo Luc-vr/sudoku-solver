@@ -1,4 +1,4 @@
-function checkConstraint(puzzle, row, col, value) {
+export function checkConstraintSudoku(puzzle, row, col, value) {
     // Constraint 1: No duplicate values in a row
     for (let i = 0; i < 9; i++) {
         if (puzzle[row][i] === value) {
@@ -28,4 +28,6 @@ function checkConstraint(puzzle, row, col, value) {
     return true;
 }
 
-export default checkConstraint;
+export function checkConstraintKillerSudoku(puzzle, row, col, value) {
+    return true;
+}

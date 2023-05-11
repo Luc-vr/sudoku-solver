@@ -1,0 +1,29 @@
+.killerSudoku {
+  border-collapse: collapse;
+  font-size: 1.25em;
+  margin: 0 auto;
+}
+
+.killerSudoku td {
+  width: 2.5em;
+  height: 2.5em;
+  border: 1px solid #999;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.killerSudoku td:first-child {
+  border-left: 2px solid #333;
+}
+
+.killerSudoku td:nth-child(3n) {
+  border-right: 2px solid #333;
+}
+
+.killerSudoku tr:first-child td {
+  border-top: 2px solid #333;
+}
+
+.killerSudoku tr:nth-child(3n) td {
+  border-bottom: 2px solid #333;
+}
