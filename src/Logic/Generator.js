@@ -1,6 +1,6 @@
-import solveSudokuBacktracking from "./Solver.js";
+import {solveSudokuBacktracking} from "./Solver.js";
 
-export function generateSolvedSudoku() {
+export function generateEmptySudoku() {
     const grid = [];
 
     // Fill the grid with zeroes
@@ -10,6 +10,12 @@ export function generateSolvedSudoku() {
             grid[i][j] = 0;
         }
     }
+
+    return grid;
+}
+
+export function generateSolvedSudoku() {
+    const grid = generateEmptySudoku();
 
     // Fill the diagonal 3x3 boxes
     for (let i = 0; i < 9; i += 3) {
@@ -43,7 +49,7 @@ export function generateUnsolvedSudoku(cellsToRemove = 40) {
     return grid;
 }
 
-export function generateKillerSudoku() {
+export function generateKillerSudoku(maxCageSize = 4) {
     // Generate a solved sudoku
     let grid = generateSolvedSudoku();
 
@@ -54,8 +60,8 @@ export function generateKillerSudoku() {
 
     // While there are uncaged cells in the grid
     while (uncagedCell !== null) {
-        // Pick a random cage size between 2 and 9
-        let cageSize = Math.floor(Math.random() * 5) + 2;
+        // Pick a random cage size between 2 and maxCageSize
+        let cageSize = Math.floor(Math.random() * (maxCageSize - 1)) + 1;
 
         // Create a cage and add the cell to it
         let cage = { cells: [], sum: 0 };

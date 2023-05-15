@@ -2,7 +2,7 @@ import React from "react";
 import Sudoku from "./Sudoku";
 import "./Sudoku.css";
 import { Button, Box, Typography, Alert, Snackbar, Rating } from "@mui/material";
-import solveSudokuBacktracking from "../Logic/Solver";
+import {solveSudokuBacktracking} from "../Logic/Solver";
 import {generateUnsolvedSudoku} from "../Logic/Generator";
 
 function SudokuComponent() {
