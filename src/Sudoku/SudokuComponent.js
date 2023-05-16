@@ -1,9 +1,9 @@
 import React from "react";
 import Sudoku from "./Sudoku";
 import "./Sudoku.css";
-import { Button, Box, Typography, Alert, Snackbar, Rating } from "@mui/material";
-import {solveSudokuBacktracking} from "../Logic/Solver";
-import {generateUnsolvedSudoku} from "../Logic/Generator";
+import { Button, Box, Typography, Alert, Snackbar, Rating, Grid } from "@mui/material";
+import { solveSudokuBacktracking } from "../Logic/Solver";
+import { generateUnsolvedSudoku } from "../Logic/Generator";
 
 function SudokuComponent() {
     const initialPuzzle = generateUnsolvedSudoku();
@@ -12,13 +12,14 @@ function SudokuComponent() {
     const [key, setKey] = React.useState(0);
     const [alertOpen, setAlertOpen] = React.useState(false);
     const [difficultyValue, setDifficultyValue] = React.useState(3);
+    const [tries, setTries] = React.useState(0);
 
     const handleClose = () => {
         setAlertOpen(false);
     };
 
     function solveSudoku() {
-        const solvedPuzzle = solveSudokuBacktracking(puzzle);
+        const solvedPuzzle = solveSudokuBacktracking(puzzle, setTries);
         if (!solvedPuzzle) {
             setAlertOpen(true);
         } else {
@@ -35,47 +36,56 @@ function SudokuComponent() {
     }
 
     return (
-        <div align="center" className="App">
-            <Snackbar
-                open={alertOpen}
-                autoHideDuration={2000}
-                onClose={handleClose}
-                anchorOrigin={{
-                    vertical: "bottom",
-                    horizontal: "center",
-                }}
-            >
-                <Alert variant="filled" severity="error" sx={{ width: "100%" }}>
-                    Sudoku cannot be solved!
-                </Alert>
-            </Snackbar>
-
-            <Typography variant="h3">Sudoku solver</Typography>
-            <Box my={3} display="flex" justifyContent="center" alignItems="center">
-                <Box display="flex" flexDirection="column" alignItems="center">
-                    <Typography>Difficulty</Typography>
-                    <Rating
-                        name="difficulty"
-                        value={difficultyValue}
-                        precision={0.5} 
-                        onChange={(event, newValue) => {
-                            setDifficultyValue(newValue);
+        <div
+            className="App"
+            style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100vh" }}
+        >
+            <Grid container spacing={2} sx={{ maxWidth: "1200px" }}>
+                <Grid item xs={12} md={6}>
+                    <Box display="flex" flexDirection="column" alignItems="center" mb={2}>
+                        <Typography variant="h4">Sudoku solver</Typography>
+                        <Box display="flex" flexDirection="column" alignItems="center" my={2}>
+                            <Typography variant="h6">Difficulty</Typography>
+                            <Rating
+                                name="difficulty"
+                                value={difficultyValue}
+                                precision={0.5}
+                                onChange={(event, newValue) => {
+                                    setDifficultyValue(newValue);
+                                }}
+                            />
+                        </Box>
+                        <Button variant="outlined" color="primary" onClick={() => generateSudoku(25)}>
+                            Generate
+                        </Button>
+                        <Button variant="contained" sx={{ my: 2 }} color="primary" onClick={() => solveSudoku()}>
+                            Solve
+                        </Button>
+                        <Typography variant="h6" sx={{ mt: 2 }}>
+                            Tries: {tries.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
+                        </Typography>
+                    </Box>
+                </Grid>
+                <Grid item xs={12} md={6}>
+                    <Sudoku puzzle={puzzle} key={key} />
+                </Grid>
+                <Grid item xs={12}>
+                    <Snackbar
+                        open={alertOpen}
+                        autoHideDuration={2000}
+                        onClose={handleClose}
+                        anchorOrigin={{
+                            vertical: "bottom",
+                            horizontal: "center",
                         }}
-                    />
-                </Box>
-                <Box ml={1} display="flex" alignItems="center">
-                    <Button variant="outlined" color="primary" onClick={() => generateSudoku(25)}>
-                        Generate
-                    </Button>
-                </Box>
-            </Box>
-            <Button variant="contained" sx={{ mb: 2 }} color="primary" onClick={() => solveSudoku()}>
-                Solve
-            </Button>
-
-            <Sudoku puzzle={puzzle} key={key} />
+                    >
+                        <Alert variant="filled" severity="error" sx={{ width: "100%" }}>
+                            Sudoku cannot be solved!
+                        </Alert>
+                    </Snackbar>
+                </Grid>
+            </Grid>
         </div>
     );
 }
-
 export default SudokuComponent;

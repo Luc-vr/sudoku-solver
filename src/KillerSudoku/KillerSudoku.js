@@ -2,7 +2,7 @@ import React from "react";
 import { generateEmptySudoku } from "../Logic/Generator";
 
 function KillerSudoku({ puzzle, cages }) {
-    let emptyGrid = generateEmptySudoku();
+    const emptyGrid = generateEmptySudoku();
 
     cages.forEach((cage) => {
         cage.cells.forEach((cell) => {
