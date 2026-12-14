@@ -1,70 +1,63 @@
-# Getting Started with Create React App
+# Sudoku Solver
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React app that generates and solves sudoku and killer sudoku puzzles with a backtracking algorithm. It shows how many tries the solver needed, so you can see how much each optimisation helps.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+### Sudoku (`/sudoku`)
 
-### `npm start`
+- **Generate** a random puzzle. The app first builds a full, valid grid and then removes cells; the difficulty rating (½ to 5 stars) sets how many: `(rating + 1) × 10`.
+- **Solve** the puzzle with plain backtracking: take the first empty cell, try 1 to 9, and backtrack when no value fits.
+- See the number of **tries** the solver needed. If the puzzle has no solution, an error message appears.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Killer sudoku (`/killersudoku`)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Generate** a random killer sudoku: a solved grid is split into coloured cages, each showing the sum of its cells. A slider sets the maximum cage size (2 to 9).
+- **Solve** it with backtracking cage by cage. Three switches turn optimisations on or off so you can compare the number of tries:
+  - **Use min/max values**: only try values that can still reach the cage sum. A cage of 2 cells with sum 4 only tries 1 to 3.
+  - **Sort cages small to large**: solve small cages first, because they have the fewest options.
+  - **Start with filled single cages**: a cage of one cell is its own sum, so fill those in before searching.
 
-### `npm test`
+## Getting started
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+You need [Node.js](https://nodejs.org/) (LTS).
 
-### `npm run build`
+```sh
+npm install
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The app opens at [http://localhost:3000](http://localhost:3000). Choose *Sudoku* or *Killer Sudoku* on the start page.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Command | What it does |
+|---|---|
+| `npm start` | Runs the development server with hot reload |
+| `npm run build` | Builds a production version in `build/` |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Project structure
 
-### `npm run eject`
+```
+src/
+├── App.js                  Start page: choose a variant
+├── AppRoutes.js            Routes for /, /sudoku and /killersudoku
+├── Logic/
+│   ├── Generator.js        Builds solved grids, puzzles and killer cages
+│   ├── Solver.js           Backtracking solvers for both variants
+│   ├── ConstraintChecker.js Row, column, 3×3 box and cage rules
+│   └── SolveWorker.js      Web Worker for the killer solver (not used yet)
+├── Sudoku/                 Page and grid for normal sudoku
+└── KillerSudoku/           Page and grid for killer sudoku
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The puzzle logic in `src/Logic/` is plain JavaScript without React, so the components only call it and show the result.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Tech stack
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- [React 18](https://react.dev/), set up with [Create React App](https://create-react-app.dev/)
+- [MUI](https://mui.com/) for the buttons, sliders and switches
+- [React Router](https://reactrouter.com/) for the pages
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Known limitations
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **Generated puzzles may have more than one solution.** The generator removes random cells and does not check that the solution stays unique.
+- **The killer solver runs on the main thread.** With large cages or optimisations switched off, solving can take a long time and the page freezes until it is done. `SolveWorker.js` is a start for moving this to a Web Worker.
